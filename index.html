@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방첵 - 계약 전에 체크하는 자취방 안전 가이드</title>
+<meta name="description" content="신촌·홍대 현직 중개사가 만든 자취방 계약 전 체크리스트. 무료로 확인하세요.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>🏠 방첵</h1>
+    <p class="tagline">계약 전에, 한 번만 더 체크하세요</p>
+    <p class="sub">신촌·홍대에서 일하는 현직 공인중개사가 정리한<br>자취방 계약 안전 체크리스트</p>
+  </header>
+
+  <main>
+    <section class="progress-box">
+      <div class="progress-text"><span id="progress-label">0 / 0 완료</span><button id="reset" type="button">초기화</button></div>
+      <div class="bar"><div id="bar-fill"></div></div>
+    </section>
+
+    <section class="calc">
+      <h2>🧮 보증금 위험도 계산기</h2>
+      <p class="calc-desc">(선순위 대출 + 내 보증금) ÷ 집 시세 비율로 위험도를 봐요. 금액 단위는 <b>만원</b>이에요.</p>
+      <label>집 시세 (매매가) <input id="c-price" type="number" inputmode="numeric" min="0" placeholder="예: 30000"></label>
+      <label>선순위 대출 (등기부 을구 근저당 채권최고액) <input id="c-loan" type="number" inputmode="numeric" min="0" placeholder="예: 12000"></label>
+      <label>선순위 임차인 보증금 합계 (모르면 0) <input id="c-other" type="number" inputmode="numeric" min="0" placeholder="예: 0"></label>
+      <label>내 보증금 <input id="c-deposit" type="number" inputmode="numeric" min="0" placeholder="예: 5000"></label>
+      <div id="c-result" class="result" hidden></div>
+    </section>
+
+    <div id="checklist"></div>
+
+    <section class="faq">
+      <h2 class="faq-title">❓ 자주 묻는 질문</h2>
+
+      <details>
+        <summary>보증금을 못 받으면 어떡해요?</summary>
+        <div class="answer">
+          <p>이사를 나가야 하는데 보증금이 안 돌아올 때, 보통 이 순서로 대응해요.</p>
+          <ol>
+            <li><strong>내용증명 보내기</strong>: 계약 종료와 보증금 반환을 요구한 기록을 남겨요.</li>
+            <li><strong>임차권등기명령 신청</strong>: 법원에 신청하면 이사를 나가도 기존의 대항력과 우선변제권이 유지돼요. <em>이사 가기 전에 꼭 먼저 알아보세요.</em></li>
+            <li><strong>보증보험 청구</strong>: 보증보험에 가입했다면 보험사에 반환을 청구해요.</li>
+            <li><strong>지급명령·소송, 경매</strong>: 그래도 안 되면 법적 절차로 넘어가요.</li>
+          </ol>
+          <p class="tip">💡 핵심은 <b>계약할 때 미리 준비</b>하는 거예요. 전입신고·확정일자·보증보험이 되는 집인지 먼저 확인하세요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>쪼개기방(불법 방쪼개기)이 뭐고, 왜 위험해요?</summary>
+        <div class="answer">
+          <p>원래 하나의 집을 허가 없이 여러 개의 방으로 나눠서 따로 임대하는 방이에요. 신촌·홍대처럼 1인 가구가 많은 동네에서 특히 조심해야 해요.</p>
+          <p><strong>왜 위험한가요?</strong></p>
+          <ul>
+            <li>건축물대장에 <b>위반건축물</b>로 올라가면 전세·월세 대출이나 보증보험이 안 되는 경우가 많아요.</li>
+            <li>구청에서 원상복구를 명령하면 방을 비워야 할 수 있어요.</li>
+            <li>방마다 호수나 주소가 따로 없어서 전입신고가 막힐 수 있어요.</li>
+            <li>화재·대피 시설이 부족해 안전 문제도 커요.</li>
+          </ul>
+          <p><strong>이렇게 확인하세요</strong></p>
+          <ul>
+            <li>건축물대장(정부24)에서 위반건축물 표시 확인</li>
+            <li>현관문 하나에 방문만 여러 개인지, 방마다 따로 호수가 있는지 확인</li>
+            <li>방마다 가스·전기·수도 계량기가 따로 있는지 확인</li>
+            <li>중개사에게 "이 방은 건축물대장상 어떻게 등록되어 있나요?" 하고 묻기</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>전입신고가 안 되는 집이 있다던데요?</summary>
+        <div class="answer">
+          <p>전입신고가 안 되면 <b>대항력(집주인이 바뀌어도 계속 살 권리)</b>과 <b>확정일자에 따른 우선변제권</b>을 갖기 어려워요. 보증금이 사실상 보호받기 어려워지는 거예요.</p>
+          <p><strong>이런 집이 위험해요</strong></p>
+          <ul>
+            <li>쪼개기방, 불법 증축 등으로 <b>공식 주소(호수)가 없는 집</b></li>
+            <li>계약서에 <b>"전입신고 금지"</b> 특약을 넣자고 하는 집</li>
+            <li>용도가 주거가 아닌 곳 (일부 오피스텔·근린생활시설 등)</li>
+          </ul>
+          <p class="tip">💡 "전입신고 안 하는 조건으로 월세 깎아줄게요"라는 제안은 <b>거절</b>하세요. 나중에 보증금 보호를 받을 수 없어요.</p>
+          <p><strong>확인 방법</strong>: 계약 전에 주소가 도로명주소로 정확히 있는지, 건축물대장 용도가 주거용인지 확인하고, 전입신고가 가능한지 중개사에게 계약서에 명시해 달라고 요청하세요.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>보증금이 '최우선변제금'을 넘는 집은 뭐가 다른가요?</summary>
+        <div class="answer">
+          <p><b>최우선변제</b>는 집이 경매로 넘어갔을 때, <b>소액 보증금</b> 세입자에게 일정 금액을 다른 채권자보다 먼저 돌려주는 제도예요.</p>
+          <p>그런데 보증금이 그 기준(소액임차인 범위)을 <b>넘으면</b> 이 보호를 받지 못해요. 그러면 순서가 이렇게 돼요.</p>
+          <ul>
+            <li>은행 대출(근저당) 등 <b>선순위 권리가 먼저</b> 돈을 가져가요.</li>
+            <li>그 뒤에 <b>확정일자 순서</b>대로 내 보증금을 받아요.</li>
+            <li>집값이 낮고 선순위 대출이 많으면 <b>일부 또는 전부를 못 받을</b> 수 있어요.</li>
+          </ul>
+          <p><strong>안전 확인법</strong></p>
+          <ul>
+            <li>등기부등본 을구에서 <b>근저당 금액</b> 확인</li>
+            <li>"근저당 + 내 보증금"이 집 시세에 비해 너무 높지 않은지 계산 (<i>2일차 계산기로 도와드릴게요</i>)</li>
+            <li>전입신고 + 확정일자를 <b>이사 당일 바로</b> 하기, 보증보험 가입 검토</li>
+          </ul>
+          <p class="tip">⚠️ 최우선변제 기준 금액은 <b>지역과 근저당 설정 시점</b>에 따라 달라지고 법이 바뀔 수 있어요. 반드시 최신 기준을 법제처(국가법령정보센터)에서 확인하세요.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>💬 전문가에게 확인받고 싶다면</h2>
+      <p>신촌·홍대 현직 공인중개사가 직접 답해드려요. 계산 결과를 복사해서 함께 보내주시면 더 빠르게 확인할 수 있어요.</p>
+      <div class="contact-btns">
+        <button id="btn-copy" type="button" class="btn ghost">📋 내 계산 결과 복사</button>
+        <a id="btn-kakao" class="btn kakao" href="#" target="_blank" rel="noopener" hidden>카카오톡으로 문의</a>
+        <a id="btn-tel" class="btn tel" href="#" hidden>전화로 문의</a>
+      </div>
+      <p id="contact-empty" class="calc-desc" hidden>연락처를 준비 중이에요. 조금만 기다려 주세요.</p>
+      <p id="copy-msg" class="calc-desc" hidden></p>
+    </section>
+
+    <p class="notice">※ 이 체크리스트는 일반적인 <strong>참고용 안내</strong>이며 법률 조언이 아닙니다. 구체적인 사안은 계약 전에 전문가(공인중개사·법무사·변호사)에게 확인하세요.</p>
+  </main>
+
+  <footer>© 방첵 · 체크 기록은 내 기기에만 저장됩니다</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
