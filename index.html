@@ -13,6 +13,7 @@
 <meta property="og:description" content="신촌·홍대 자취방 계약 전 체크리스트와 보증금 위험도 계산기. 국가대표부동산이 무료로 공개해요.">
 <meta property="og:url" content="https://hyobinbag45-prog.github.io/bangchek/">
 <meta name="theme-color" content="#2f6fed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,7 +45,7 @@
       <label>선순위 대출 (등기부 을구 근저당 채권최고액) <input id="c-loan" type="number" inputmode="numeric" min="0" placeholder="예: 12000"></label>
       <label>선순위 임차인 보증금 합계 (모르면 0) <input id="c-other" type="number" inputmode="numeric" min="0" placeholder="예: 0"></label>
       <label>내 보증금 <input id="c-deposit" type="number" inputmode="numeric" min="0" placeholder="예: 5000"></label>
-      <div id="c-result" class="result" hidden></div>
+      <div id="c-result" class="result" aria-live="polite" hidden></div>
     </section>
 
     <div id="checklist"></div>
@@ -125,6 +126,9 @@
 
     <section class="reads">
       <h2>📚 읽을거리</h2>
+      <label class="sr" for="post-search">글 검색</label>
+      <input id="post-search" type="search" placeholder="궁금한 키워드로 찾기 (예: 전입신고, 보증금)" autocomplete="off">
+      <p id="post-empty" class="calc-desc" hidden>맞는 글이 없어요. 다른 키워드로 찾아보세요.</p>
       <h3>🔍 계약 전에 확인하기</h3>
       <a href="posts/ask-7-questions.html">첫 자취방 계약 전 꼭 물어볼 질문 7가지<span>중개사·집주인에게 이것만은 꼭 물어보세요</span></a>
       <a href="posts/viewing-photo-guide.html">집 보러 갈 때 찍어야 할 사진 12가지<span>비교와 분쟁 예방에 도움 돼요</span></a>
