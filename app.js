@@ -199,7 +199,7 @@ ids.forEach((id) => document.getElementById(id).addEventListener("input", calc))
     const q = box.value.trim().toLowerCase();
     let shown = 0;
     items.forEach((a) => {
-      const hit = !q || a.textContent.toLowerCase().includes(q);
+      const hit = !q || (a.textContent + " " + (a.dataset.kw || "")).toLowerCase().includes(q);
       a.hidden = !hit;
       if (hit) shown++;
     });

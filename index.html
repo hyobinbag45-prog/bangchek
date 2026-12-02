@@ -33,6 +33,15 @@
       </ul>
     </section>
 
+    <section class="start">
+      <h2>처음 오셨나요? 3단계로 쓰세요</h2>
+      <ol>
+        <li><b>보증금 계산기</b>로 이 집의 위험도를 확인해요.</li>
+        <li><b>체크리스트</b>를 하나씩 확인하며 계약을 준비해요.</li>
+        <li>헷갈리면 <b>읽을거리</b>를 보거나 <a href="#contact">전문가에게 문의</a>하세요.</li>
+      </ol>
+    </section>
+
     <section class="progress-box">
       <div class="progress-text"><span id="progress-label">0 / 0 완료</span><button id="reset" type="button">초기화</button></div>
       <div class="bar"><div id="bar-fill"></div></div>
@@ -46,6 +55,15 @@
       <label>선순위 임차인 보증금 합계 (모르면 0) <input id="c-other" type="number" inputmode="numeric" min="0" placeholder="예: 0"></label>
       <label>내 보증금 <input id="c-deposit" type="number" inputmode="numeric" min="0" placeholder="예: 5000"></label>
       <div id="c-result" class="result" aria-live="polite" hidden></div>
+      <details class="howto">
+        <summary>숫자는 어디서 찾나요?</summary>
+        <ul>
+          <li><b>집 시세</b>: 같은 건물과 주변의 최근 거래 가격을 확인하세요. 국토교통부 실거래가 공개시스템이나 공시가격 조회를 참고하세요.</li>
+          <li><b>선순위 대출</b>: 등기부등본 <b>을구</b>의 근저당 채권최고액이에요. <a href="posts/registry-reading.html">등기부등본 보는 법</a></li>
+          <li><b>선순위 보증금</b>: 다가구주택이라면 다른 세입자들의 보증금 합계를 집주인에게 확인받으세요. <a href="posts/building-ledger.html">건축물대장 보는 법</a></li>
+        </ul>
+        <p class="calc-desc">시세를 모르면 정확한 판정이 어려워요. 모르겠다면 전문가에게 문의하세요.</p>
+      </details>
     </section>
 
     <div id="checklist"></div>
@@ -64,7 +82,9 @@
             <li><strong>지급명령·소송, 경매</strong>: 그래도 안 되면 법적 절차로 넘어가요.</li>
           </ol>
           <p class="tip">💡 핵심은 <b>계약할 때 미리 준비</b>하는 거예요. 전입신고·확정일자·보증보험이 되는 집인지 먼저 확인하세요.</p>
-        </div>
+        
+          <p class="more">👉 <a href="posts/before-contract-ends.html">계약 만료 전에 해야 할 일</a></p>
+</div>
       </details>
 
       <details>
@@ -85,7 +105,9 @@
             <li>방마다 가스·전기·수도 계량기가 따로 있는지 확인</li>
             <li>중개사에게 "이 방은 건축물대장상 어떻게 등록되어 있나요?" 하고 묻기</li>
           </ul>
-        </div>
+        
+          <p class="more">👉 <a href="posts/building-ledger.html">건축물대장 보는 법</a></p>
+</div>
       </details>
 
       <details>
@@ -100,7 +122,9 @@
           </ul>
           <p class="tip">💡 "전입신고 안 하는 조건으로 월세 깎아줄게요"라는 제안은 <b>거절</b>하세요. 나중에 보증금 보호를 받을 수 없어요.</p>
           <p><strong>확인 방법</strong>: 계약 전에 주소가 도로명주소로 정확히 있는지, 건축물대장 용도가 주거용인지 확인하고, 전입신고가 가능한지 중개사에게 계약서에 명시해 달라고 요청하세요.</p>
-        </div>
+        
+          <p class="more">👉 <a href="posts/moving-day-checklist.html">전입신고와 확정일자 자세히</a></p>
+</div>
       </details>
 
       <details>
@@ -120,7 +144,9 @@
             <li>전입신고 + 확정일자를 <b>이사 당일 바로</b> 하기, 보증보험 가입 검토</li>
           </ul>
           <p class="tip">⚠️ 최우선변제 기준 금액은 <b>지역과 근저당 설정 시점</b>에 따라 달라지고 법이 바뀔 수 있어요. 반드시 최신 기준을 법제처(국가법령정보센터)에서 확인하세요.</p>
-        </div>
+        
+          <p class="more">👉 <a href="posts/deposit-insurance.html">보증금 보증보험 이해하기</a></p>
+</div>
       </details>
     </section>
 
@@ -130,31 +156,31 @@
       <input id="post-search" type="search" placeholder="궁금한 키워드로 찾기 (예: 전입신고, 보증금)" autocomplete="off">
       <p id="post-empty" class="calc-desc" hidden>맞는 글이 없어요. 다른 키워드로 찾아보세요.</p>
       <h3>🔍 계약 전에 확인하기</h3>
-      <a href="posts/ask-7-questions.html">첫 자취방 계약 전 꼭 물어볼 질문 7가지<span>중개사·집주인에게 이것만은 꼭 물어보세요</span></a>
-      <a href="posts/viewing-photo-guide.html">집 보러 갈 때 찍어야 할 사진 12가지<span>비교와 분쟁 예방에 도움 돼요</span></a>
-      <a href="posts/rent-types.html">월세·전세·반전세 차이와 나에게 맞는 선택<span>장단점과 고르는 기준</span></a>
-      <a href="posts/basement-check.html">반지하·저층 자취방, 계약 전 꼭 확인할 5가지<span>침수, 곰팡이, 방범, 화재 안전까지</span></a>
-      <a href="posts/officetel-check.html">오피스텔 월세 계약, 일반 원룸과 다른 점 5가지<span>용도, 전입신고, 관리비, 소유자 확인</span></a>
+      <a href="posts/ask-7-questions.html" data-kw="질문 근저당 위반건축물 전입신고 보증보험 세금 체납 관리비 원상복구">첫 자취방 계약 전 꼭 물어볼 질문 7가지<span>중개사·집주인에게 이것만은 꼭 물어보세요</span></a>
+      <a href="posts/viewing-photo-guide.html" data-kw="사진 곰팡이 누수 수압 방음 현장">집 보러 갈 때 찍어야 할 사진 12가지<span>비교와 분쟁 예방에 도움 돼요</span></a>
+      <a href="posts/rent-types.html" data-kw="월세 전세 반전세 보증금">월세·전세·반전세 차이와 나에게 맞는 선택<span>장단점과 고르는 기준</span></a>
+      <a href="posts/basement-check.html" data-kw="반지하 침수 곰팡이 방범 화재 저층">반지하·저층 자취방, 계약 전 꼭 확인할 5가지<span>침수, 곰팡이, 방범, 화재 안전까지</span></a>
+      <a href="posts/officetel-check.html" data-kw="오피스텔 용도 업무시설 전입신고 관리비">오피스텔 월세 계약, 일반 원룸과 다른 점 5가지<span>용도, 전입신고, 관리비, 소유자 확인</span></a>
       <h3>🧾 서류 보는 법</h3>
-      <a href="posts/registry-reading.html">등기부등본 보는 법, 3분 만에 위험 신호 찾기<span>표제부·갑구·을구</span></a>
-      <a href="posts/building-ledger.html">건축물대장 보는 법, 위반건축물 확인하기<span>용도, 호수, 다가구와 다세대</span></a>
-      <a href="posts/brokerage-fee.html">중개보수 얼마가 정상이고 어떻게 내나요?<span>상한, 협의, 영수증</span></a>
+      <a href="posts/registry-reading.html" data-kw="등기부등본 갑구 을구 근저당 압류 신탁">등기부등본 보는 법, 3분 만에 위험 신호 찾기<span>표제부·갑구·을구</span></a>
+      <a href="posts/building-ledger.html" data-kw="건축물대장 위반건축물 쪼개기방 다가구 다세대">건축물대장 보는 법, 위반건축물 확인하기<span>용도, 호수, 다가구와 다세대</span></a>
+      <a href="posts/brokerage-fee.html" data-kw="중개보수 중개수수료 복비 영수증">중개보수 얼마가 정상이고 어떻게 내나요?<span>상한, 협의, 영수증</span></a>
       <h3>🛡️ 안전·사기 예방</h3>
-      <a href="posts/scam-warning-signs.html">전세·월세 사기 의심 신호 10가지<span>이런 신호면 계약을 멈추세요</span></a>
-      <a href="posts/deposit-insurance.html">보증금 보증보험, 쉽게 이해하는 기본 5가지<span>가입 조건과 안 되는 경우</span></a>
+      <a href="posts/scam-warning-signs.html" data-kw="사기 전세사기 의심 위험 신호 대리인">전세·월세 사기 의심 신호 10가지<span>이런 신호면 계약을 멈추세요</span></a>
+      <a href="posts/deposit-insurance.html" data-kw="보증보험 HUG SGI 보증금 반환">보증금 보증보험, 쉽게 이해하는 기본 5가지<span>가입 조건과 안 되는 경우</span></a>
       <h3>📍 동네 가이드</h3>
-      <a href="posts/sinchon-vs-hongdae.html">신촌 vs 홍대 자취, 어디가 나에게 맞을까?<span>분위기·소음·교통·월세 비교 방법</span></a>
-      <a href="posts/sinchon-guide.html">신촌 자취 동네 가이드, 이런 점을 보세요<span>통학, 소음, 골목, 생활</span></a>
-      <a href="posts/hongdae-guide.html">홍대·합정·상수 자취 동네 가이드<span>교통, 야간, 주차, 환기</span></a>
+      <a href="posts/sinchon-vs-hongdae.html" data-kw="신촌 홍대 비교 소음 교통">신촌 vs 홍대 자취, 어디가 나에게 맞을까?<span>분위기·소음·교통·월세 비교 방법</span></a>
+      <a href="posts/sinchon-guide.html" data-kw="신촌 이대 통학 소음">신촌 자취 동네 가이드, 이런 점을 보세요<span>통학, 소음, 골목, 생활</span></a>
+      <a href="posts/hongdae-guide.html" data-kw="홍대 합정 상수 연남 소음 주차">홍대·합정·상수 자취 동네 가이드<span>교통, 야간, 주차, 환기</span></a>
       <h3>✍️ 계약하고 입주할 때</h3>
-      <a href="posts/special-terms.html">월세 계약 특약, 이런 문장은 꼭 넣으세요<span>대출 금지, 하자 수리, 보증금 반환 예시 문장</span></a>
-      <a href="posts/moving-day-checklist.html">이사 당일 전입신고와 확정일자, 꼭 해야 하는 이유<span>보증금을 지키는 가장 기본 두 가지</span></a>
-      <a href="posts/student-starter-pack.html">대학생 첫 자취, 입주 전에 준비할 것 총정리<span>필수품, 안전 점검, 생활 규칙</span></a>
+      <a href="posts/special-terms.html" data-kw="특약 계약서 하자 수리 대출 반환">월세 계약 특약, 이런 문장은 꼭 넣으세요<span>대출 금지, 하자 수리, 보증금 반환 예시 문장</span></a>
+      <a href="posts/moving-day-checklist.html" data-kw="전입신고 확정일자 대항력 우선변제">이사 당일 전입신고와 확정일자, 꼭 해야 하는 이유<span>보증금을 지키는 가장 기본 두 가지</span></a>
+      <a href="posts/student-starter-pack.html" data-kw="대학생 준비물 도어락 안전 첫자취">대학생 첫 자취, 입주 전에 준비할 것 총정리<span>필수품, 안전 점검, 생활 규칙</span></a>
       <h3>🏠 살면서, 나갈 때</h3>
-      <a href="posts/fees-and-utilities.html">자취방 관리비·공과금, 입주 전에 확인할 것<span>포함 항목, 검침, 미납, 정산 방법</span></a>
-      <a href="posts/landlord-communication.html">집주인과 갈등 줄이는 소통법과 기록 남기기<span>하자 요청, 월세 증빙</span></a>
-      <a href="posts/before-contract-ends.html">계약 만료 전에 해야 할 일, 보증금 돌려받는 준비<span>연장, 반환 일정, 퇴실 점검, 정산</span></a>
-      <a href="posts/moving-cost-checklist.html">이사 비용 줄이는 법과 이삿짐 체크리스트<span>견적, 날짜, 방식, 당일 체크</span></a>
+      <a href="posts/fees-and-utilities.html" data-kw="관리비 공과금 전기 가스 수도 검침">자취방 관리비·공과금, 입주 전에 확인할 것<span>포함 항목, 검침, 미납, 정산 방법</span></a>
+      <a href="posts/landlord-communication.html" data-kw="집주인 소통 기록 월세 납부 하자">집주인과 갈등 줄이는 소통법과 기록 남기기<span>하자 요청, 월세 증빙</span></a>
+      <a href="posts/before-contract-ends.html" data-kw="계약 만료 갱신 퇴실 보증금 반환 임차권등기">계약 만료 전에 해야 할 일, 보증금 돌려받는 준비<span>연장, 반환 일정, 퇴실 점검, 정산</span></a>
+      <a href="posts/moving-cost-checklist.html" data-kw="이사 비용 견적 이삿짐 포장이사">이사 비용 줄이는 법과 이삿짐 체크리스트<span>견적, 날짜, 방식, 당일 체크</span></a>
     </section>
 
     <section class="contact" id="contact">
