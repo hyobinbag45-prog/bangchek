@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hyobinbag45-prog.github.io/bangchek/sitemap.xml
