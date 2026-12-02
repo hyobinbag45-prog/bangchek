@@ -4,3 +4,11 @@ const CONTACT = {
   kakaoUrl: "https://open.kakao.com/o/gPFK3HZi", // 카카오톡 오픈채팅 링크
   phone: "01020515849",                           // 숫자만
 };
+
+// 중개사무소 표시 정보 (비워두면 해당 항목은 보이지 않아요)
+const OFFICE = {
+  name: "국가대표부동산",
+  regNo: "11410-2023-00060",   // 중개사무소 등록번호
+  address: "",                 // 소재지 (예: 서울 ○○구 ○○로 00)
+  ceo: "",                     // 대표자 성명
+};

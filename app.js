@@ -174,3 +174,16 @@ ids.forEach((id) => document.getElementById(id).addEventListener("input", calc))
       : ok ? "복사됐어요! 문의할 때 붙여넣기 해주세요." : "복사에 실패했어요. 결과 화면을 캡처해서 보내주세요.";
   });
 })();
+
+// ---- 사무소 표시 ----
+(function () {
+  const o = (typeof OFFICE !== "undefined") ? OFFICE : null;
+  const el = document.getElementById("office-line");
+  if (!o || !el) return;
+  const parts = [];
+  if (o.name) parts.push(o.name);
+  if (o.ceo) parts.push("대표 " + o.ceo);
+  if (o.address) parts.push(o.address);
+  if (o.regNo) parts.push("중개사무소 등록번호 " + o.regNo);
+  el.textContent = parts.join(" · ");
+})();
