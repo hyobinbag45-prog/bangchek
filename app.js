@@ -187,3 +187,27 @@ ids.forEach((id) => document.getElementById(id).addEventListener("input", calc))
   if (o.regNo) parts.push("중개사무소 등록번호 " + o.regNo);
   el.textContent = parts.join(" · ");
 })();
+
+// ---- 읽을거리 검색 ----
+(function () {
+  const box = document.getElementById("post-search");
+  if (!box) return;
+  const items = Array.from(document.querySelectorAll(".reads a"));
+  const heads = Array.from(document.querySelectorAll(".reads h3"));
+  const empty = document.getElementById("post-empty");
+  box.addEventListener("input", () => {
+    const q = box.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((a) => {
+      const hit = !q || a.textContent.toLowerCase().includes(q);
+      a.hidden = !hit;
+      if (hit) shown++;
+    });
+    heads.forEach((h) => {
+      let n = h.nextElementSibling, any = false;
+      while (n && n.tagName === "A") { if (!n.hidden) any = true; n = n.nextElementSibling; }
+      h.hidden = !any;
+    });
+    empty.hidden = shown > 0;
+  });
+})();
